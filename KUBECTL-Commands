@@ -1,0 +1,249 @@
+#KubectlCOMMANDS#
+brew install ansible 
+brew install git 
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+brew install kubectl
+kubectl version
+brew install kubectx
+#export KUBECONFIG=~/.kube/nfr-kubeconfig.yml
+#export KUBECONFIG=/Users/durgaprasadj.vc/Downloads/gke-preprod-1_default_client_config.yml
+export KUBECONFIG=~/Downloads/gke-preprod-1-oidc
+#export KUBECONFIG=/Users/durgaprasadj.vc/Downloads/admin-istio-dev-ch-3.conf
+kubectl config use-context gke-preprod-1
+kubectl config view 
+kubectl config get-contexts
+kubectl cluster-info
+cat ~/.kube/config
+kubectl config current-context
+curl http://localhost:8080/api
+kgsvc -n istio-system 
+kdsvc  -n istio-system 
+kgd  -n istio-system 
+kdd istiod-istio-1-15-3  -n istio-system
+kdn gke-gke-preprod-1-default-pool-c78f0798-0vx6 
+to list the pods in a node: kubectl get pods --all-namespaces --field-selector spec.nodeName="sparrow-prod-hyd-2-fkprod-sf-11-8558008" -o wide kg dr -A | grep -v "mi*" | awk '{print $1}' | sort | uniq -c kubectl get pods --all-namespaces --field-selector spec.nodeName=sparrow-prod-hyd-2-node-sf-fk-prod-02-8564786 kubectl delete pod --grace-period 0 --force istio-cni-node-9zwtx -n istio-system kubectl get nodes --show-labels=true
+
+#Linux Commands
+ls -ltr
+ping 10.84.0.9
+Pwd, ls
+cd .ssh
+cat id_rsa.pub
+#To copy any config to .kube/ : mv config\ \(1\) config , cp config /Users/durgaprasadj.vc/.kube/, ls, cat config, kctx gke-prod-1 Instead we can use cp config ~/.kube/ : echo $?, cat config. 
+cd .ssh/, cat  known_hosts, vi known_hosts 
+
+#GIT Commands#
+git config --global user.name "durgaprasadj.vc"
+git config --global user.email "durgaprasadj.vc@flipkart.com"
+pwd
+git branch 
+git checkout master 
+PATH: Users/durgaprasadj.vc/sparrowcd
+cd sparrowcd/
+ls
+git pull origin master 
+git checkout -b 1.19.6 
+git add charts
+git commit -m “Updated Labels”  
+git push
+git push --set-upstream origin 1.19
+Create a pull request for '1.19.6' on GitHub by visiting:
+https://github.fkinternal.com/Flipkart/sparrow-cd/pull/new/1.19.6
+git add manifests 
+git checkout -b asia-south
+git commit -m "added asia-south folder with empty values.yaml"
+git push 
+git push --set-upstream origin asia-south
+git add manifests/charts/monitoring/clusters/preprod/asia-south1
+git commit -m "added asia-south folder with empty values.yaml"
+git push
+cd istio-1.17.8/manifests/charts/
+cp -rf base /Users/durgaprasadj.vc/proxy-mesh/manifests/charts/istio-1.19.6/base-1.17
+cp -rf istio-cni  /Users/durgaprasadj.vc/proxy-mesh/manifests/charts/istio-1.19.6/istio—cni-1.17
+ls istio-control/
+cp -rf istio-control/istio-discovery  /Users/durgaprasadj.vc/proxy-mesh/manifests/charts/istio-1.19.6/istio—discovery-1.17
+Goto GitHub: proxymesh-code-clone the ssh code 
+git clone git@github.fkinternal.com:durgaprasadj-vc/proxy-mesh.git
+pwd, cd proxy-mesh.git 
+git pull origin master 
+git checkout -b increase-capacity-sherlock-hodor
+git pull
+git add manifests/charts/
+git commit -m "increased capacity for sherlock-hodor"
+git push
+git push --set-upstream origin increase-capacity-sherlock-hodor
+#To Revert the changes for raised PR’s: 
+git revert 30de82ca2ec7c070653d73d6d289ba1bbc1ce27e (to revoke changes)
+#Update this PR with latest Pull from master
+git pull origin master --rebase
+git push origin nsr-1.20-rollout --force
+git branch 
+1.19.6 
+git rebase -i a74182abea3f872970c7f8c4198e75d06692b915 (Most recent commits) 
+git push 
+git reset --hard   e23d8e1d5dc88410cd559948accad0414b0d14d9 (1st commit)
+git push --force
+git reset --hard  30de82ca2ec7c070653d73d6d289ba1bbc1ce27e
+git push --force
+git reset --hard  2c35f2eac3afb7d5d737caceca57fc90baec266a
+git push --force
+git status
+git diff 
+Go to GitHub repo(proxy-mesh) refresh the page. 
+#Adding CSR for Istio v1.19 #5572
+(17)
+git branch 
+git pull origin master --rebase
+git status
+git add charts
+git commit -m "removed changes in 1.17.8"
+git push ….undone
+git branch _rebasing)
+git add charts
+git commit -m "removed changes in 1.17.8"
+git push
+19:
+git push origin HEAD:1.19
+git checkout master
+git pull
+git checkout -b 1.19.6_changes
+git push
+git push --set-upstream origin 1.19.6_changes
+pwd
+cd/sparrowcd
+ls 
+git add charts
+git commit -m "updated changes for istio-1-19-6"
+git push
+git checkout 1.19
+git pull
+ls
+cd charts/resourceproviders/istiocontrolplane
+ls
+cp -rf 1.19.6 /Users/durgaprasadj.vc/
+git checkout 1.19.6_changes
+git pull
+ls
+cp -rf /Users/durgaprasadj.vc/1.19.6 .
+ls
+git add 1.19.6
+git commit -m "added changes for 1.19.6"
+git push
+——————————————————————————————————
+#Adding NSR for Istio v1.19#553
+git branch
+git checkout master
+git pull
+git checkout -b istio-1-19-6
+git push 
+git push --set-upstream origin istio-1-19-6
+ls, pwd
+cd  manifests/charts/
+ls
+cp -rf base /Users/durgaprasadj.vc/proxy-mesh/manifests/charts/istio-1.19.6/charts/
+cp -rf istio-cni /Users/durgaprasadj.vc/proxy-mesh/manifests/charts/istio-1.19.6/charts/
+cp -rf istio-control/istio-discovery  /Users/durgaprasadj.vc/proxy-mesh/manifests/charts/istio-1.19.6/charts/
+cd base/
+cd crds/
+ls, ../
+rm -rf crds/crd-all.gen.yaml
+rm -rf crds/crd-operator.yaml
+rm -rf templates/clusterrole.yaml
+rm -rf templates/clusterrolebinding.yaml
+rm -rf templates/crds.yaml
+rm -rf templates/validatingwebhookconfiguration.yaml
+cd ../ , ls
+cd istio-cni/
+rm -rf templates/clusterrolebinding.yaml
+rm -rf templates/clusterrole.yaml
+cd ../, ls
+cd istio-discovery/
+rm -rf templates/mutatingwebhook.yaml
+cd ../../../../
+pwd, ls
+git add charts
+git commit -m "added changes for istio-1-19-6"
+git push
+———————————————————————————————————————————
+#Adding NSR for Istio v1.20.4
+git branch
+git checkout master
+git pull
+git checkout -b istio-1.20.4
+git push 
+git push --set-upstream origin istio-1.20.4
+ls, pwd
+cd  manifests/charts/
+ls
+tar -xzf istio-1.20.4-osx.tar.gz
+cp -rf  /Users/durgaprasadj.vc/Downloads/istio-1.20.4/manifests/charts/base .
+cp -rf  /Users/durgaprasadj.vc/Downloads/istio-1.20.4/manifests/charts/istio-cni .
+cp -rf  /Users/durgaprasadj.vc/Downloads/istio-1.20.4/manifests/charts/istio-control/istio-discovery .
+mkdir -p istio-1.20.4/charts
+mkdir -p istio—v120-4/charts
+Sravani:
+cp -rf /Users/durgaprasadj.vc/Downloads/istio-1.20.4/manifests/charts/ /Users/durgaprasadj.vc/proxy-mesh/manifests/charts/istio-1.20.4/manifests/charts/
+ls -ltr /Users/durgaprasadj.vc/proxy-mesh/manifests/charts/istio-1.20.4/manifests/charts/
+git add charts
+git commit -m "added changes for istio-1-20-4”
+git push 
+cp -rf base /Users/durgaprasadj.vc/proxy-mesh/manifests/charts/istio-1.20.4/
+cp -rf istio-cni /Users/durgaprasadj.vc/proxy-mesh/manifests/charts/istio-1.20.4/
+cp -rf istio-control/istio-discovery/ /Users/durgaprasadj.vc/proxy-mesh/manifests/charts/istio-1.20.4/
+———————————————————————————————————————————
+##Adding CSR for Istio v1.20 #
+git branch
+pwd, ls
+git checkout master
+git pull
+git checkout -b istio-v1-20
+git push 
+git push --set-upstream origin istio-v1-20
+pwd sparrowcd, 
+ls /charts
+git branch
+mkdir 1.20.4
+cd 1.20.4/
+mkdir charts
+cd charts/
+cp -rf /Users/durgaprasadj.vc/Downloads/istio-1.20.4/manifests/charts/base .
+cp -rf /Users/durgaprasadj.vc/Downloads/istio-1.20.4/manifests/charts/istio-cni .
+cp -rf /Users/durgaprasadj.vc/Downloads/istio-1.20.4/manifests/charts/istio-control/istio-discovery .
+cd base/
+rm -rf base/crds/crd-operator.yaml
+rm -rf files/gen-istio-cluster.yaml
+rm -rf templates/crds.yaml
+rm -rf templates/endpoints.yaml
+rm -rf templates/role.yaml
+rm -rf templates/rolebinding.yaml
+rm -rf templates/serviceaccount.yaml
+rm -rf templates/services.yaml
+rm -rf kustomization.yaml
+ cd istio-cni/
+ rm -rf templates/configmap-cni.yaml
+rm -rf templates/daemonset.yaml
+rm -rf templates/serviceaccount.yaml
+cd ../
+cd istio-discovery/
+rm -rf files/gen-istio.yaml
+rm -rf files/injection-template.yaml
+rm -rf templates/autoscale.yaml
+ rm -rf templates/istiod-injector-configmap.yaml
+rm -rf templates/configmap.yaml
+rm -rf templates/configmap-jwks.yaml
+rm -rf templates/deployment.yaml
+ rm -rf templates/poddisruptionbudget.yaml
+rm -rf templates/service.yaml
+rm -rf templates/telemetryv2_1.8.yaml
+ rm -rf templates/telemetryv2_1.9.yaml
+rm -rf kustomization.yaml.yaml
+cd ../
+pwd /Users/durgaprasadj.vc/sparrowcd/sparrow-cd/charts/resourceproviders/istiocontrolplane/
+ls
+git add 1.20.4
+git commit -m "added changes for  istio-1-20-4"
+git push
+———————————————————————————————————————————
+Update your branch:
+* git pull origin master --rebase
+* git push origin durgaprasadj-vc:nsr_notes-1.22 --force
